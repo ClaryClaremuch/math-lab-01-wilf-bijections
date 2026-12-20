@@ -1,0 +1,146 @@
+Lean (version 4.26.0, x86_64-w64-windows-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Series.lean fb5ca8d257a68a5410757c39eeca4baec4a31857cfa95fbd6ee4a66ced84aa0d
+Normalize.lean c58282aa5f456f3a769e566cc7a655071c02ed5908f8529b38566ac36b2533a0
+Combinators.lean dace82e45b12db4849313860a6529dcc80bc39eb8c57bb8dad6d5f0e7f79f479
+Agreement.lean f7638d49043d72d578c2fe891bca41be7b82279a82b1d2141d5ba18108574c72
+'History.Data.Laws.normalize' depends on axioms: [propext, Quot.sound]
+'History.Data.Laws.marked' depends on axioms: [propext, Quot.sound]
+Walk.lean 61ac49430430380b7befabb5be0ee7ce6b0fc437d10e1a3293d2ce793c2e9eb6
+State.lean 3fb2067e32ee391d0084d33211d87ff2bda4a28606db39a02fdd46418df4ede1
+Front.lean 76bf423391d4812ca31b052b9255a24ab65952488cb11c309b75dc6fc0735f09
+Segments.lean ad51d41d9b36a74b33e77dfdb0375bddbbd5d9e415dc14f57c4f24a188e2ad9b
+'History.State.laws' depends on axioms: [propext, Quot.sound]
+'History.State.machine_equal' depends on axioms: [propext, Quot.sound]
+Order.lean 50fc73f628d39eb855d6fab97807943faf0000597cf8655612a7436bb8046796
+Gaps.lean 2b347e16875049931948a303f52fa664e5a3d2c9b1b25e16489ed01e74348220
+Run.lean 36a04a865eb4499c2a43cd0dec06000d9f669f728e01dfa19bf1022c0a66785d
+Interior.lean 89e8129690d2048c577bad36f9a2262ee43af3ceac6154ed4fc4224f097b6c05
+Plain.lean 95107957d7d3a10319ec97e03d51e91546cd3d8e4034b193274c201c9a164873
+Cuts.lean 3bc7c60687a2d325b6764560cba6fc1fc8bfa0feabfcacb65c147a05f70ac190
+Slots.lean 8b4b4f9ae660f9f17687fed1baa149d30c6650da9ddacdb6fdc21ab4b1915949
+Real.lean bb27dcbdb49621df0ce9c19620986538559775ffb342c611f7418424786f37f2
+Transitions.lean 3a13f578092c32f88890dfb64ac991040b6aa41cffed4cfc3392be958434e1bc
+Simulation.lean 4ceaa4df6250a735033b027cc83a951ba1189b7aafa6ec0d26ab035aa424948d
+'History.Geo.Real.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.Geo.actual_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PatternAvoidance.lean c42ed6b663f95fa7083f9a306325e34aabff608fd59ba53341eae0d37cf17468
+'Wilf.contains3142_iff' depends on axioms: [propext, Quot.sound]
+'Wilf.contains2143_iff' depends on axioms: [propext, Quot.sound]
+'Wilf.contains246135_iff' depends on axioms: [propext, Quot.sound]
+'Wilf.contains2413_iff' depends on axioms: [propext, Quot.sound]
+'Wilf.insert_max_3142_iff' depends on axioms: [propext, Quot.sound]
+'Wilf.insert_max_2143_iff' depends on axioms: [propext, Quot.sound]
+'Wilf.insert_max_246135_iff' depends on axioms: [propext, Quot.sound]
+'Wilf.insert_max_2413_iff' depends on axioms: [propext, Quot.sound]
+'Wilf.skew_cut_preserves_3142_avoidance' depends on axioms: [propext, Quot.sound]
+'Wilf.bottom_cut_iff_skew_cut' depends on axioms: [propext, Quot.sound]
+'Wilf.insertPermutationValues' depends on axioms: [propext, Quot.sound]
+'Wilf.insertPermutationInverse' depends on axioms: [propext, Quot.sound]
+'Wilf.insertPermutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_has3142_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_has2143_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_has246135_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_has2413_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_avoids3142_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_avoids2143_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_avoids246135_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_avoidsA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_avoidsB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.bottom_cut_permutation_iff_skew_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+PermutationInsert.lean a99039c2b71f70c41c1d25a8dc90dff2864474de631956928321180fc0ed4fb9
+FormalTarget.lean 9308e6e2aa67799bf5df2f652187112ec3c7e429c512c2e3d504308128603250
+'Wilf.ActiveA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.ActiveB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.inverseDescents' does not depend on any axioms
+'Wilf.inverseLeftToRightMinima' does not depend on any axioms
+'Wilf.skewComponentCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+InsertionStats.lean f4fc955cd4cd47f820672d6b1d25a8dc95d7471686be85378c46ff092456cb46
+'Wilf.insertPermutation_inverseDescentAt_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_inverseDescentAt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_inverseDescentCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_inverseLeftRecordAt_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_inverseLeftRecordAt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_inverseLeftRecordCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.insertPermutation_inverseStats_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.mainMoveCode_realizes_statistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+GapListBridge.lean 9f0d583c13e4de6de83a1af8bf06d07ef287d7271013684518b84f8796fb111d
+TracePointwise.lean 5a9e165ff6f162e9ffb52ade051c90e5a39cfee278e6a2b143ba5547ce8c4a6e
+'WilfBirchTrace.inverseDescents_eq_of_pointwise' depends on axioms: [propext]
+'WilfBirchTrace.inverseRecords_eq_of_pointwise' depends on axioms: [propext]
+Words.lean 20e3785f1720f8abcb5ededbde2224e874fa7b914360958c3043d6d65a0b7193
+'Wilf.good_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trail.lean 395b4c28c52aa22a80059a2c865d7ea59b364da369809fffdae3191122238c5f
+'Wilf.trail_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.trail_descents' depends on axioms: [propext, Quot.sound]
+'Wilf.trail_records' depends on axioms: [propext, Quot.sound]
+Statistics.lean ae8e2e9825b9de53314113e3ef0ab85c68987d6306326acea8e5da3ef3b3a93b
+'Wilf.activeA_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.activeB_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.skew_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counts.lean a50f861a562112d2af00c11ddee40482a5955d6abbfbbc6b434e137f0144e4d9
+'Wilf.level_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteFibers.lean d863280522cd255d5f284c620a0266b174804bb9a65b412132f2bbb15167e805
+'fiberPacking' does not depend on any axioms
+'matchFiberCodes' does not depend on any axioms
+'matchFibers' does not depend on any axioms
+'matchFibers_preservesKey' does not depend on any axioms
+'matchFibers_preservesKey_backward' does not depend on any axioms
+'finiteIndexFiberPair' does not depend on any axioms
+'matchFibersOfFiniteIndices' does not depend on any axioms
+'matchFibersOfFiniteIndices_preservesKey' does not depend on any axioms
+ListFiberIndex.lean 3cafc92a2e2125fd651ec9113801d2d77ce173f02b0f2e331475cd88e6663a3d
+'_private.ListFiberIndex.0.Wilf.get_idxOf_of_nodup' depends on axioms: [propext]
+'_private.ListFiberIndex.0.Wilf.idxOf_get_of_nodup' depends on axioms: [propext]
+'Wilf.finiteIndexOfList' depends on axioms: [propext]
+'Wilf.finiteIndexOfFiberList' depends on axioms: [propext]
+ParentUniqueBirch.lean b96f340285eeaac24a03fb3d880698c976966d6badc95f2e161708f0fe4cdfd7
+'WilfBirchDelete.insert_shiftOld_read' depends on axioms: [propext, Quot.sound]
+'WilfBirchDelete.insertPermutation_parent_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilfBirchDelete.permutation_ext_values' depends on axioms: [Quot.sound]
+'WilfBirchDelete.insertInputMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeleteMax.lean d83adae12211d05c271f3128d6a01fb80b0c61fa588f1a93038e85f4f024ec98
+'Wilf.deleteMaxPermutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reconstruct.lean b8d559e2528ab9ddba3eac825ec3216be88e1cbeecc7eda73a16d57f90e738ff
+'Wilf.insert_deleteMax_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Enumeration.lean 6cb0cdf8018c9428be2a2917eb96802d9f7ca65b8d1f50963f1aa8e8fbe0f7a6
+'Wilf.perms_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.perms_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.byRank_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bijections.lean 1a4cf7c2a646030280d55a64f808bb0968c40127b26a042b77f8057b325f5b73
+'Wilf.treeRefinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.restrictedForestBijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.avoidanceExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.preservingBijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.jointExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Distributions.lean ff2bd0f232f4413ee2b22fb78e48dc85a461286f98f709cface254619be6a385
+Wilf.distributions (n : Nat) (d l : List (Fin n)) (k : Nat) :
+  (Wilf.slice d l fun p => ∃ h, (Wilf.ActiveA ⟨p, h⟩).length = k).length =
+      (Wilf.slice d l fun p => ∃ h, (Wilf.ActiveB ⟨p, h⟩).length = k).length ∧
+    (Wilf.slice d l fun p =>
+          Wilf.Main History.Side.A p ∧ Wilf.Avoids p [3, 1, 4, 2] ∧ Wilf.skewComponentCount p = k).length =
+      (Wilf.slice d l fun p =>
+          Wilf.Main History.Side.B p ∧ Wilf.Avoids p [3, 1, 4, 2] ∧ Wilf.skewComponentCount p = k).length
+'Wilf.trail_iff' depends on axioms: [propext, Quot.sound]
+'Wilf.distributions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Result.lean b4938fe39d0cbf8716eada8debf09eab86562de57609224e602e0029721c5f3c
+Wilf.result (n : Nat) :
+  (∀ (p : Wilf.A n), (Wilf.full n).backward ((Wilf.full n).forward p) = p) ∧
+    (∀ (q : Wilf.B n), (Wilf.full n).forward ((Wilf.full n).backward q) = q) ∧
+      (∀ (p : Wilf.A n),
+          have q := (Wilf.full n).forward p;
+          (Wilf.ActiveA p).length = (Wilf.ActiveB q).length ∧
+            Wilf.inverseDescents p.val = Wilf.inverseDescents q.val ∧
+              Wilf.inverseLeftToRightMinima p.val = Wilf.inverseLeftToRightMinima q.val) ∧
+        (∀ (p : Wilf.A n), (Wilf.extension n).backward ((Wilf.extension n).forward p) = p) ∧
+          (∀ (q : Wilf.B n), (Wilf.extension n).forward ((Wilf.extension n).backward q) = q) ∧
+            ∀ (p : Wilf.A n),
+              have q := (Wilf.extension n).forward p;
+              Wilf.inverseDescents p.val = Wilf.inverseDescents q.val ∧
+                Wilf.inverseLeftToRightMinima p.val = Wilf.inverseLeftToRightMinima q.val ∧
+                  (Wilf.Avoids p.val [3, 1, 4, 2] ↔ Wilf.Avoids q.val [3, 1, 4, 2]) ∧
+                    (Wilf.Avoids p.val [3, 1, 4, 2] → Wilf.skewComponentCount p.val = Wilf.skewComponentCount q.val)
+'Wilf.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 37 modules and 8 final axiom reports.
+All listed modules checked in a clean build.

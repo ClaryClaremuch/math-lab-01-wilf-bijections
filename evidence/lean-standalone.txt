@@ -1,0 +1,31 @@
+Wilf.distributions (n : Nat) (d l : List (Fin n)) (k : Nat) :
+  (Wilf.slice d l fun p => ∃ h, (Wilf.ActiveA ⟨p, h⟩).length = k).length =
+      (Wilf.slice d l fun p => ∃ h, (Wilf.ActiveB ⟨p, h⟩).length = k).length ∧
+    (Wilf.slice d l fun p =>
+          Wilf.Main History.Side.A p ∧ Wilf.Avoids p [3, 1, 4, 2] ∧ Wilf.skewComponentCount p = k).length =
+      (Wilf.slice d l fun p =>
+          Wilf.Main History.Side.B p ∧ Wilf.Avoids p [3, 1, 4, 2] ∧ Wilf.skewComponentCount p = k).length
+Wilf.result (n : Nat) :
+  (∀ (p : Wilf.A n), (Wilf.full n).backward ((Wilf.full n).forward p) = p) ∧
+    (∀ (q : Wilf.B n), (Wilf.full n).forward ((Wilf.full n).backward q) = q) ∧
+      (∀ (p : Wilf.A n),
+          have q := (Wilf.full n).forward p;
+          (Wilf.ActiveA p).length = (Wilf.ActiveB q).length ∧
+            Wilf.inverseDescents p.val = Wilf.inverseDescents q.val ∧
+              Wilf.inverseLeftToRightMinima p.val = Wilf.inverseLeftToRightMinima q.val) ∧
+        (∀ (p : Wilf.A n), (Wilf.extension n).backward ((Wilf.extension n).forward p) = p) ∧
+          (∀ (q : Wilf.B n), (Wilf.extension n).forward ((Wilf.extension n).backward q) = q) ∧
+            ∀ (p : Wilf.A n),
+              have q := (Wilf.extension n).forward p;
+              Wilf.inverseDescents p.val = Wilf.inverseDescents q.val ∧
+                Wilf.inverseLeftToRightMinima p.val = Wilf.inverseLeftToRightMinima q.val ∧
+                  (Wilf.Avoids p.val [3, 1, 4, 2] ↔ Wilf.Avoids q.val [3, 1, 4, 2]) ∧
+                    (Wilf.Avoids p.val [3, 1, 4, 2] → Wilf.skewComponentCount p.val = Wilf.skewComponentCount q.val)
+'Wilf.treeRefinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.restrictedForestBijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.avoidanceExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.preservingBijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.jointExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.distributions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilf.result' depends on axioms: [propext, Classical.choice, Quot.sound]
