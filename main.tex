@@ -1,0 +1,810 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Joint statistics for the Burstein--Pantone classes},
+pdfauthor={Clary Claremuch},pdfsubject={Permutation patterns and Wilf-equivalence}}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\textwidth}{6.05in}
+\setlength{\oddsidemargin}{0.225in}
+\setlength{\textheight}{8.65in}
+\setlength{\topmargin}{-0.55in}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Av}{Av}
+\newcommand{\tr}{\mathop{\rm tr}}
+\newcommand{\id}{\mathop{\rm ides}}
+\newcommand{\imn}{\mathop{\rm imin}}
+\newcommand{\sk}{\mathop{\rm sk}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathrm I}
+\newcommand{\M}{\mathrm M}
+\newcommand{\N}{\mathrm N}
+\newcommand{\Pad}{\mathrm P}
+\newcommand{\emp}{\mathrm o}
+\newcommand{\hot}{\mathrm e}
+\newcommand{\co}[1]{\overline{#1}}
+\newcommand{\both}{\qquad}
+\title{Joint statistics for the Burstein--Pantone classes}
+\author{Clary Claremuch\\[2pt]\normalsize Math Lab 01 research report}
+\date{\normalsize Preprint \enspace$\cdot$\enspace Version 1.1}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare the permutations avoiding $2143$ and $246135$ with those
+avoiding $2413$. At each length we prove equality of the joint
+distributions of the descent and left-to-right minimum positions of
+the inverse, refined by the number of active sites for a new maximum.
+The same position sets have equal joint distributions on the
+subclasses avoiding $3142$, now refined by the number of skew
+components. Matching ranks gives two bijections. One preserves the
+active-site refinement. The other preserves the two position sets and
+$3142$-avoidance simultaneously, and preserves the component count on
+the avoiding subclasses. The proof compares labelled insertion
+histories by splitting at the last front insertion and at a distinguished
+lower gap. Both maps and their inverse and statistic laws are formalized in Lean~4.
+\end{abstract}
+
+\section{Results and the two maps}
+
+Write $\Av(S)$ for the finite permutations containing no subsequence
+in the relative order of a pattern in $S$. Include the empty permutation
+and set
+\[
+ A=\Av(2143,246135),\quad B=\Av(2413),\quad
+ A_0=A\cap\Av(3142),\quad B_0=B\cap\Av(3142).
+\]
+The subscript indicates the extra avoidance condition. For
+$w=w_1\cdots w_n$ write $p_i=w^{-1}(i)$ for the position of the
+value $i$, and put
+\[
+ \id(w)=\{i<n:p_i>p_{i+1}\},\qquad
+ \imn(w)=\{i:p_i<p_j\ \text{for all }j<i\}.
+\]
+Indices in the paper start at one. A gap is specified by the number
+of entries to its left. Write $s_A(w)$ for the number of gaps at which
+inserting $n+1$ gives another member of $A$, and similarly for $B$.
+These counts include gap zero. A positive gap is a \emph{skew boundary}
+if every entry to the left is larger than every entry to the right.
+We include the final gap. Thus their number $\sk(w)$ counts skew
+components, with $\sk(\emptyset)=0$.
+
+\begin{theorem}\label{th:main}
+At each length the following joint distributions agree.
+\[
+\begin{array}{c@{\quad}c@{\quad}c}
+ A &(\id,\imn,s_A)\ \sim\ (\id,\imn,s_B)& B\\
+ A_0 &(\id,\imn,\sk)\ \sim\ (\id,\imn,\sk)& B_0
+\end{array}
+\]
+In particular there are bijections $f,F\colon A\to B$ preserving
+length and both position sets. The map $f$ preserves the active-site
+count. The map $F$ satisfies $w\in A_0$ if and only if $F(w)\in B_0$,
+and $\sk(w)=\sk(F(w))$ for $w\in A_0$.
+\end{theorem}
+
+\paragraph{Context.}
+Burstein and Pantone proved the equality of the restricted counts in
+their Theorem~2.2. They proposed the unrestricted equality in
+Conjecture~3.1 and asked for a bijection respecting $3142$-avoidance
+\cite{BP}. In the inverse formulation Burstein discussed individual
+descent and record refinements \cite{Slides}. For related refinements
+between single-pattern classes see Bloom \cite{Bloom} and Zhou, Zang
+and Yan \cite{ZZY}.
+
+An earlier public Lean submission \cite{OMA} treats the counting problem
+in the form recorded in \cite{OEIS}, comparing $\Av(2143,415263)$
+and $\Av(1342)$ by a common recurrence. Inversion takes the first
+class to $A$. Stankova's equivalence of $4132$ and $3142$
+\cite{Stankova}, together with inversion and reversal, identifies
+the second count with that of $B$. We use neither counting result.
+Those counts alone would allow arbitrary matching on the restricted
+sets and their complements. The refinements here require equality
+separately for each pair of position sets, with an additional
+statistic in each row of Theorem~\ref{th:main}.
+
+\paragraph{The order and the maps.}
+List all length-$n$ permutations by taking the list for $n-1$ in
+order and, for each parent, inserting $n$ at gaps $0,1,\ldots,n-1$
+in order. Start with the singleton list containing the empty permutation.
+Deleting the maximum recovers a unique parent and gap.
+
+For $f$, filter the lists on the two sides to the corresponding
+class and the specified triple in the first row. Match the first
+member to the first, the second to the second, and so on. For $F$,
+use the key $(\id,\imn,\kappa)$ where
+\[
+  \kappa(w)=
+  \begin{cases}
+    \sk(w)&\text{if $w$ avoids $3142$},\\
+    \bot&\text{otherwise}.
+  \end{cases}
+\]
+The symbol $\bot$ differs from every integer. For an integer key the
+second row gives equal list lengths. For $\bot$, sum the first row
+over active counts and subtract the second row summed over component
+counts at the same two position sets. The inverse in both cases
+reverses the matching. This specifies the maps entirely, at the cost
+of enumerating finite lists. It remains to prove the two distribution
+identities.
+
+\paragraph{Example.}
+The permutation $31425$ has $\id=\{2\}$ and $\imn=\{1,3\}$.
+Its active gaps in $A$ are $0,1,5$. At these statistics and three
+active gaps the ordered lists are
+\[
+  (31425,31245)\quad\text{and}\quad(34125,31425).
+\]
+Thus $f(31425)=34125$. With the same position sets and $\kappa=\bot$
+both lists are $(34152,31452,31425)$, so $F(31425)=31425$.
+
+\section{Insertion histories}\label{sec:hist}
+
+A permutation is built by inserting successive maxima. The partial
+word after step $i$ is the subsequence on values at most $i$.
+Every avoidance condition therefore holds along every prefix of
+the history of an avoider.
+
+Record a letter $a$ for a maximum placed to the right of the
+previous maximum and $b$ for one placed to its left. Give the
+first insertion letter $a$. In the \emph{marked} trace replace
+the first letter by $\alpha$ and each later insertion at the front
+by $\beta$. Thus $\imn$ consists of the positions with $\alpha$ or
+$\beta$, and $i$ belongs to $\id$ exactly when letter $i+1$ is
+$b$ or $\beta$. These data also determine the marked trace.
+
+We treat two versions together, called full and restricted. The latter
+imposes $3142$-avoidance. Write $r=0,1$ respectively. For a split
+$L\mid S$ the following table lists the obstructions to inserting
+the new maximum. Each row uses distinct entries in the indicated
+position order, allowing intervening entries.
+\[
+\begin{array}{c|c|l}
+ \text{pattern}&\text{old positions}&\text{inequalities}\\ \hline
+ 2143 & a,b\mid c & b<a<c\\
+ 246135 & a,b\mid c,d,e & c<a<d<b<e\\
+ 2413 & a\mid b,c & b<a<c\\
+ 3142 & a,b\mid c & b<c<a
+\end{array}
+\]
+Indeed the inserted maximum must occupy the position of the largest
+letter of the pattern in every new occurrence. A gap is \emph{basic}
+when it avoids the first two obstructions on side $A$, or the third
+on side $B$.
+
+Some local words have an external previous maximum. We use a
+threshold $z\ge0$, ordinarily zero. At positive threshold, entries
+below $z$ are old anchors and the newly inserted entries exceed $z$.
+For every local insertion the fresh value is greater than the current
+entries and at least $z$. A gap is \emph{eligible} if it is basic
+and, in the restricted version, avoids the last obstruction and has
+no entry at least $z$ preceding an entry below $z$ within $L$.
+The front gap is always eligible. Define the label $\lambda$ by
+counting positive gaps as follows.
+\[
+\begin{array}{c|l}
+ r=0 &\text{basic gaps}\\
+ r=1 &\text{skew boundaries with every left entry at least }z .
+\end{array}
+\]
+Every gap counted is eligible. At $z=0$ the labels on the whole
+permutation are $s_A-1$ or $s_B-1$ in the full version and $\sk$
+in the restricted version. In a local word give a move letter $b$
+if some entry on the right exceeds all entries on the left, or if
+$z>0$ and every entry on the left is below $z$. Otherwise give it
+letter $a$. This agrees with the previous-maximum rule at $z=0$.
+
+\subsection{Nested states}
+
+We give a recursive description of the eligible gaps. It separates
+an interval of local moves from a group of lower gaps to its right.
+A state describes the moves of a word in gap order.
+A path records the chosen moves, including their indices. An ordinary empty state $\emp$
+and an empty state $\hot$ with a positive threshold both have label
+zero. A state on side $A$ can have outer form
+$\Pad(q),\I_t(q),\M_j(q)$, and on side $B$ it can have form
+$\N_t(q)$. Here $q$ is a smaller state and $t,j$ are nonnegative
+integers. The auxiliary states $\Pad,\hot$ are used on side $A$.
+Put $E_i=\Pad^i(\hot)$.
+
+For side $A$ define two more numbers. Let $h$ count initial $\Pad$
+symbols. Put $d=0$ on the empty states and
+\[
+  d(\Pad(q))=d(\I_t(q))=1+d(q),\qquad
+  d(\M_j(q))=1+h(q).
+\]
+The labels and lower moves are given by
+\[
+\begin{array}{c|c|c|c}
+ \text{state} & \lambda\ (r=0)&\lambda\ (r=1)&
+       \text{target of lower move with index }i\\ \hline
+ \Pad(q)&1+\lambda(q)&0&\text{none}\\
+ \I_t(q)&t+1+\lambda(q)&t+1&\M_{i+1}(E_{d(q)})\\
+ \M_j(q)&j+1+\lambda(q)&j&\M_{i+1}(E_{h(q)})\\
+ \N_t(q)&t+1+\lambda(q)&t+1&\N_i(\N_0(\emp))
+\end{array}
+\]
+The outer index $t$ or $j$ is the width. Use the following move order.
+\begin{enumerate}
+\item A front move, also called a reset, gives $\I_{\lambda}(\emp)$
+on side $A$ and $\N_{\lambda}(\emp)$ on side $B$. Its letter is $a$
+at $\emp$ and $b$ otherwise.
+\item Inside each nonempty state take any move of its inner state
+$q$, including a local reset. Replace $q$ by its successor, keeping
+the outer symbol, index and the letter of the inner move.
+\item Finally take any lower move in the table. For an index $t$
+on the outer state the choices are $i=t-1,\ldots,0$, in that order,
+and similarly for $j$. The index $i$ counts later lower gaps. Every
+lower move gives letter $a$.
+\end{enumerate}
+Only resets of the entire word receive the special letters $\alpha,\beta$
+in a marked trace. A local reset leaves the entire word's front intact.
+For instance on side $A$ the first lower move with $i=0$ leaves a
+state $\M_1$ in which the same boundary can be used again. On side
+$B$ the corresponding state $\N_0$ permits no lower move.
+
+\begin{proposition}\label{prop:machine}
+Starting at $\emp$ on either side, the state paths are in bijection
+with the eligible maximum-insertion histories at threshold zero.
+They preserve the marked trace and final label in both versions.
+\end{proposition}
+
+
+\section{Why the states describe the gaps}\label{sec:geo}
+
+We prove Proposition~\ref{prop:machine} by giving the concrete
+interpretations and checking that the moves maintain them. All words
+in this section consist of distinct entries. Concatenation denotes
+positional order. Inequalities between blocks apply to every pair
+of entries across them.
+
+\subsection{Two observations about lower gaps}
+
+Suppose the word starts with $x\ge z$ and all entries after a
+particular positive gap are below $x$. At such a gap eligibility
+coincides with the test for counting the label. This is immediate
+in the full version. In the restricted version a left entry $b<z$
+would violate the threshold condition, and a left entry $b$ below
+a right entry $c$ would give $b<c<x$ and the $3142$ obstruction
+using $x,b$. Conversely the skew condition with a high left side
+excludes all obstructions. The move has letter $a$.
+
+Inserting a fresh maximum anywhere on the left of a gap preserves
+its label test. For a basic obstruction each left entry needs a
+larger entry on the right, so the maximum cannot serve. For the
+restricted label the maximum is high and greater than the suffix.
+Consequently the count of eligible lower gaps stays fixed under
+insertions in a local interval to their left. On choosing a lower
+gap, the gap just after the new maximum (the \emph{right copy})
+and all later gaps keep their label tests. Thus only the number
+of subsequent lower gaps matters.
+
+\subsection{The initial and plain states}
+
+A state $\Pad(q)$ represents $aU$ with $a<z$ and $a$ smaller than
+every entry of $U$. The inner state represents $U$ at the same
+threshold. A positive gap corresponds to any gap of $U$. The
+first entry cannot take part in an obstruction and does not change
+the direction test. It prevents every positive gap from being
+counted in the restricted label. In the full label it adds one,
+for the front gap of $U$.
+
+The initial state $\I_t(q)$ represents $xUV$ with $z\le x$,
+$U>x>V$ and $q$ representing $U$ at threshold zero. The $t$ lower
+gaps are the eligible gaps after at least one entry of $V$. At a
+split $xL\mid SV$ with $U=LS$, the tests reduce to $L\mid S$.
+An inversion on the left must be in $L$, and a completing right
+entry for either four-letter obstruction must exceed its smaller
+entry. In the $246135$ obstruction the last entry must exceed the
+second left entry, so all three right entries are in $S$. Its
+first left entry cannot be $x$ since it must exceed one of these.
+The threshold test is automatic. The direction is the local direction,
+including when $U$ is empty. Exactly the last gap of this inner
+interval is a skew boundary with high left side. In full mode the
+inner interval contributes $1+\lambda(q)$ gaps.
+
+The plain state $\N_t(q)$ represents $PUV$ at threshold zero,
+where $P=xP'$, $U>P$, $V<x$ and $q$ represents $U$. Require
+$P\mid V$ to be basic and, in the restricted version, skew.
+If $P'$ is nonempty its last entry is below $x$ and $U$ is
+nonempty. Again $t$ counts eligible gaps after at least one entry of
+$V$. No proper positive gap inside $P$ is eligible when $P'$ is
+nonempty. Indeed $x$ on the left, the last entry of $P'$ and an
+entry of $U$ on the right give the $2413$ obstruction.
+
+At $PL\mid SV$ with $U=LS$, a $2413$ obstruction with first entry
+in $P$ would have to use two right entries from $V$, contrary to
+the old basic gap. If the first entry is in $L$, the last right
+entry must be in $S$. For $3142$ an inversion in $P$ cannot be
+completed by $S$ or by the lower suffix $V$ in the restricted
+version. An inversion in $L$ requires a completing entry in $S$.
+There is no inversion from $P$ to $L$. Thus the inner moves and
+label contribution agree with the same local rule as for $\I$.
+In particular every entry of $U$ exceeds $x$, so only the last
+inner gap can count in restricted mode.
+
+Resetting a word $V$ puts a fresh $x$ before it. This yields the
+initial or plain interpretation with empty $U$ and $P=x$ in the
+plain case. The label test at each old positive gap is unchanged,
+so $t$ equals the old label. Inserting within $U$ preserves these
+interpretations. For a lower move in $\N_t$ split $V=LS$ with
+$L$ nonempty. The new prefix is $PUL$, the new inner word is the
+singleton maximum, and the remaining suffix is $S$. Eligibility
+of the chosen gap supplies the required basic and skew conditions,
+and the new prefix ends below $x$. The right copy of the chosen
+gap is now the end of the singleton interval. Precisely the $i$
+later eligible gaps are lower gaps, as in the table.
+
+\subsection{The marked state and the retained prefix}
+
+Call a split $L\mid S$ \emph{pure} when $L$ is increasing and
+there are no $a,b$ in $L$ and $c,d$ in $S$, in their respective
+orders, with $c<a<d<b$. Let $d$ of a word denote the largest
+length of a pure prefix. Purity passes to shorter prefixes, since
+in an increasing prefix the witness $c<a$ cannot come from the
+part removed on the right. On side $A$ we maintain that this
+length is the state statistic $d$, and that $h$ counts the initial
+entries below the threshold.
+
+These assertions hold on empty words. For $\Pad$ the least first
+entry adds one to both lengths. For $\I_t$ the initial $x$ adds
+one to $d(U)$, and $h=0$. In fact a pure prefix cannot enter the
+lower word $V$. A possible pair $c,d$ witnessing failure for a
+prefix in $xU$ must lie inside $U$ since $d>x$, and the first
+left entry cannot be $x$. This argument works with any truncation
+of $V$.
+
+A marked state $\M_j(q)$ represents
+\[
+       x\,U\,W\,M\,V ,
+\]
+with $z\le x<M$, $U>x$, $M$ absent from $U$, $W<M$ and $V<x$.
+Some entry of $W$ is below $x$. The inner state $q$ represents
+$U$ with threshold $M$. Let $T$ be the subsequence of $U$ below
+$M$. Our invariant is that $xT$ is the longest pure prefix of
+$xTW$. In particular $T$ is increasing. Count as lower gaps
+the $j$ eligible gaps from immediately after $M$ through the end,
+including the gap just after $M$ if eligible.
+
+\paragraph{Frozen gaps.}
+Every gap beyond $xU$ and before $M$ is blocked. Write $W=CD$
+with $C$ nonempty. The split $xTC\mid D$ fails purity. If the
+left side has an inversion, the entry $M$ completes the $2143$
+obstruction. Otherwise a violating pair on each side uses $M$ as the
+last right entry in the $246135$ obstruction. Either witness
+persists when the other entries of $U$ are restored.
+
+\paragraph{Inner moves.}
+At $xL\mid SWMV$ with $U=LS$ the eligible moves correspond
+exactly to those at $L\mid S$ with threshold $M$. We give the
+crossing checks explicitly.
+\begin{itemize}
+\item An inversion $a,b$ in $xL$ lies in $L$ and has $a>M$,
+since $xT$ is increasing. For $2143$ a right entry above $a$
+must be in $S$.
+\item For $246135$, if the second left entry $b$ exceeds $M$,
+the last right entry exceeds $M$, so all three right entries are
+in $S$. Their first entry must be below the first left entry $a$,
+excluding $a=x$. If $b<M$, the pair $a,b$ is in $xT$. No element
+of $S$ can be below $a$, since its low entries are later anchors
+and its high entries exceed $M$. Thus the first two right entries
+$c,d$ with $c<a<d<b$ must be in $W$. Indeed $x<d<M$ rules out $M$
+and $V$. This contradicts purity of $xT\mid W$.
+\item For $3142$, if a right entry outside $S$ completes the
+inversion $a,b$, then $b<M<a$. The entry $M$ itself completes
+every such inversion, exactly the inner threshold obstruction.
+The outer threshold test is automatic on $xL$.
+\end{itemize}
+Internal witnesses persist in the full word. Also $M$ is the largest
+entry of $WMV$, so the local direction rule has exactly the required
+external maximum. No inner gap is a skew boundary, because $x<M$.
+All these conditions persist on inserting a new high into $U$,
+as $T$ is unchanged.
+
+\paragraph{Distance and lower moves.}
+Let $T_0$ be the leading portion of $U$ below $M$. The split after
+$xT_0$ is pure. A violating pair $a,b$ would again force $c,d$
+into $W$ as in the low case above. If a high entry $b>M$ follows
+$T_0$, the split just after $b$ fails purity by the pair $x,b$
+and a low in $W$ followed by $M$. Otherwise $U=T$, and every
+extension into $W$ fails purity by maximality in $xTW$. No increasing
+prefix can reach $M$ past the low in $W$. Hence
+$d=1+|T_0|=1+h(q)$, while the outer $h$ is zero. Again this holds
+with any truncation of $V$.
+
+Consider a lower insertion of $N$ from either $\I_t$ or $\M_j$.
+The part before $N$ starts with $x$ and contains a low below $x$.
+By the truncation statements its longest pure prefix has length
+$1+e$, where $e$ is $d(q)$ or $h(q)$, respectively. Keep $x$ and
+these $e$ increasing anchors as the new $xU$. The remaining entries
+before $N$ form the new $W$ and contain the low. The suffix after
+$N$ is below $x$. The marked invariant now holds with $M=N$ and
+inner state $E_e$. The right copy of the selected eligible gap
+counts together with the $i$ later eligible gaps, giving $\M_{i+1}$.
+This checks the remaining transitions and labels and completes
+the proof of Proposition~\ref{prop:machine}.
+
+
+\section{Comparing the path counts}\label{sec:counts}
+
+We work with the two letters $a,b$ first. A series assigns a natural
+number to each finite word. Its sum is coefficientwise and its
+product is by concatenation, in the indicated order. In particular
+$as$ prefixes the letter $a$ to the terms of $s$. A test
+$k=(k_0,k_1,\ldots)$ is a sequence of series. For a family of paths
+with a nonnegative terminal statistic $\ell$, write
+\[
+  Hk=\sum_{\pi} \operatorname{word}(\pi)\,k_{\ell(\pi)} .
+\]
+Call $H$ a path kernel. A coefficient depends on finitely many paths since each step adds a
+letter and the graphs are finitely branching. Let $1$ denote the series
+supported on the empty word with coefficient one.
+Choose $k_j=1$ and all other entries zero to
+count paths ending with statistic $j$. Allowing arbitrary series as
+tests makes concatenations easy to express.
+
+Write $\co{s}$ for the constant test with value $s$. Put
+$(Ek)_i=k_{i+1}$ and define two more test operations by
+\[
+\begin{array}{c|cc}
+   &r=0&r=1\\ \hline
+ (Lk)_i& k_{i+1}& k_1\\
+ (Sk)_i& k_{i+1}& k_0 .
+\end{array}
+\qquad\text{Thus }S(Ek)=E(Lk).
+\]
+We fix $r$ throughout. The symbols $E$ on tests and $E_i$ for
+a chain of $i$ anchors have different domains.
+
+\subsection{Path families and equations}
+
+Start a whole path at $\emp$. A segment starts just after a reset
+and allows no further outer reset. The following table specifies
+the kernels. Except for $\A,\B$ the path of length zero is allowed.
+\[
+\begin{array}{c|l|l}
+ \text{kernel}&\text{paths}&\text{terminal statistic}\\ \hline
+ \A,\B&\text{nonempty whole paths on the indicated side}&\lambda\\
+ Q&\text{whole paths on side } A&d\\
+ K_t,W_t&\text{segments from }\I_t(\emp),\N_t(\emp)
+       \text{ respectively}&\lambda\\
+ D_t&\text{segments from }\I_t(\emp)&d-1\\
+ H_e,J_e&\text{paths from } E_e\text{ on side }A&
+       \lambda,\ h\text{ respectively}
+\end{array}
+\]
+For clarity, notation such as $\A(t\mapsto bK_t k)$ means that
+the test at $t$ is the series $b(K_t k)$. Set
+\[
+  C(s)=s+\B\co{s},\qquad C^0(s)=s .
+\]
+Splitting at the last reset gives
+\begin{align}
+ \A k &= aK_0 k+\A(t\mapsto bK_t k),&
+ \B k &= aW_0 k+\B(t\mapsto bW_t k), \label{eq:last}\\
+ Qk &= k_0+aD_0(Ek)+\A(t\mapsto bD_t(Ek)).
+ \label{eq:q}
+\end{align}
+The reset is the first step if the preceding history is empty.
+The shifted test in \eqref{eq:q} restores the one subtracted in
+$D_t$. We also have $Q\co{s}=s+\A\co{s}$.
+
+For paths starting on anchors, the first anchor is untouched in
+the absence of any reset. Stripping it acts by $S$ on the label
+test and by $E$ on the initial low count test. For zero anchors
+the only path without a reset is empty. Every reset at this outer
+level contributes $b$, even from $\hot$. After the last one the
+outer initial low count vanishes. Thus
+\begin{align}
+ H_0 k &= k_0+H_0(t\mapsto bK_t k),&
+ H_{e+1} k &= H_e(Sk)+H_{e+1}(t\mapsto bK_t k),
+ \label{eq:h}\\
+ J_0 k &= k_0+H_0(t\mapsto bD_t\co{k_0}),&
+ J_{e+1} k &= J_e(Ek)+H_{e+1}(t\mapsto bD_t\co{k_0}).
+ \label{eq:j}
+\end{align}
+
+\begin{lemma}\label{lem:seg}
+The segment kernels satisfy
+\begin{align}
+ K_0 k &= k_1+\A(Lk),&
+ W_0 k &= k_1+\B(Lk),&
+ D_0 k &= Qk ,\label{eq:zero}\\
+ D_{t+1} k &= D_t k+D_{t+1}(e\mapsto aJ_e k),
+ \label{eq:ds}\\
+ K_{t+1} k &= K_t(Ek)+D_{t+1}(e\mapsto aH_e(E(Lk))),
+ \label{eq:ks}\\
+ W_{t+1} k &= W_t(Ek)+C^{t+1}(\B(Lk)).
+ \label{eq:ws}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+At width zero there are only inner moves. This gives
+\eqref{eq:zero} directly from the labels. At width $t+1$ distinguish
+the rightmost lower move $i=0$. For a path never using this
+move, reduce each outer width and each selected lower index by one.
+This gives a path at initial width $t$. Its label decreases by one
+and on side $A$ the terminal distance is unchanged. Increasing the
+same indices reverses the operation.
+
+On side $A$ split every other path at its \emph{last} use of $i=0$.
+Before it, any segment is possible. If the distance there is $e+1$,
+the move contributes $a$ and gives $\M_1(E_e)$. The remaining moves
+are all inner, since the only remaining lower choice would repeat
+$i=0$. The final number $h$ of leading anchors in the inner state
+is the outer distance minus one. Their terminal label contributes through $E(Lk)$, since
+the outer label at $\M_1$ is the inner label plus two in full mode
+and is one in restricted mode. This proves \eqref{eq:ds}
+and \eqref{eq:ks}.
+
+On side $B$ the distinguished move can occur only once. Reduce the
+width before that move as above. After it the state is
+$\N_0(\N_0(\emp))$. The move itself and the inner continuation
+therefore form a nonempty whole path, the move supplying the first
+$a$. The contribution is $W_t(\co{\B(Lk)})$. Consequently
+$W_{t+1}k=W_t(Ek)+W_t(\co{\B(Lk)})$. By additivity and
+\eqref{eq:zero}, induction gives $W_t\co{s}=C^{t+1}(s)$.
+Substitution gives \eqref{eq:ws}.
+\end{proof}
+
+\subsection{A positive-degree operator}
+
+Define
+\[
+  R(s)=as+\B(t\mapsto bC^t(s)).
+\]
+It is additive, and every input term gains at least one letter.
+By \eqref{eq:last} and $W_t\co{s}=C^{t+1}(s)$,
+\begin{equation}\label{eq:bc}
+   \B\co{s}=R(C(s)).
+\end{equation}
+It follows that $C(R(s))=R(C(s))$. Indeed, both expressions
+solve $X=R(s)+R(X)$ by additivity and \eqref{eq:bc}. This equation
+determines every coefficient by induction on word length. Thus
+\begin{equation}\label{eq:pow}
+ C^t(s)+C^{t+1}(R(s))=C^{t+1}(s).
+\end{equation}
+This follows by applying $C^t$ to
+$s+C(R(s))=s+\B\co{s}$. Also, from \eqref{eq:last},
+\eqref{eq:zero} and \eqref{eq:ws},
+\begin{equation}\label{eq:piece}
+ \B k = ak_1+R(\B(Lk))+\B(j\mapsto bW_{j-1}(Ek)).
+\end{equation}
+Here and below indices $j-1$ in tests may be set to zero when
+$j=0$. The kernel $\B$ observes only positive labels. To see
+\eqref{eq:piece}, expand $W_j$ at $j>0$. The part $C^j(\B(Lk))$
+in this expansion and $a\B(Lk)$ from $W_0$ give the middle term.
+
+\subsection{Simultaneous comparison}
+
+Introduce
+\[
+   Zk=Q(e\mapsto aH_e(Ek)),\qquad
+   Yk=Q(e\mapsto aJ_e k).
+\]
+The desired equality of whole paths will follow together with
+five auxiliary identities.
+
+\begin{lemma}\label{lem:sim}
+For all tests $k$ and all $t\ge0$,
+\begin{align}
+ \A&=\B, & K_t&=W_t, \label{eq:ab}\\
+ D_t k&=C^t(Qk), & Qk&=k_0+R(Q(Ek)), \label{eq:dq}\\
+ Z&=\B, & Yk&=R(Qk). \label{eq:zy}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $X\equiv_n X'$ for agreement on words of length less than
+$n$, for every test in the case of kernels. Every kernel above is
+additive and reads only terms up to the output degree. We use two
+facts about these congruences. Prefixing a letter or applying $R$
+raises agreement from $n$ to $n+1$. Also, if kernels agree to $n$,
+then they agree to $n+1$ on any test all of whose entries have zero
+constant term. For the latter, write each kernel as a sum of path
+series times the corresponding test entries on the right. The
+coefficients of the path series below $n$ agree by using constant
+indicator tests. Every contributing test term now has positive
+length. The same argument applies to the displayed compositions of
+kernels by distributivity. All constructions involve only finitely
+many choices at a fixed length.
+
+Induct simultaneously on $n$, starting with the vacuous congruences
+at zero. Suppose all six identities hold to $n$.
+
+\paragraph{The subsidiary kernels.}
+For a test $k$ put $u_0=ak_1$ and $u_{e+1}=aH_e(E(Lk))$.
+Equations \eqref{eq:h} and $S(Ek)=E(Lk)$ give
+\[
+   Zk=Qu+Z(j\mapsto bK_{j-1}(Ek)).
+\]
+Apply the induction hypothesis for $Q$ to $u$, and for $Z$ to the
+second test, both of positive degree. Since $Q(Eu)=Z(Lk)$,
+\begin{align*}
+ Zk &\equiv_{n+1} ak_1+R(Z(Lk))+\B(j\mapsto bK_{j-1}(Ek))\\
+    &\equiv_{n+1} ak_1+R(\B(Lk))+\B(j\mapsto bW_{j-1}(Ek))
+     =\B k
+\end{align*}
+by \eqref{eq:piece}. In the second line both uses of the
+induction hypothesis have a preceding letter or $R$.
+
+Similarly put $v_0=ak_0$ and $v_{e+1}=aJ_e(Ek)$. By \eqref{eq:j},
+\[
+     Yk=Qv+Z(j\mapsto bD_{j-1}\co{k_0}).
+\]
+Here $Q(Ev)=Y(Ek)$. For $j>0$ we have
+\[
+  D_{j-1}\co{k_0}\equiv_n C^{j-1}(Q\co{k_0})
+       \equiv_n C^j(k_0)
+\]
+by the induction hypotheses for $D_{j-1}$ and $\A$. The same
+positive-degree argument therefore gives
+\begin{align*}
+ Yk &\equiv_{n+1} ak_0 + R(R(Q(Ek)))+\B(j\mapsto bC^j(k_0))\\
+    &=R(k_0+R(Q(Ek)))\equiv_{n+1}R(Qk).
+\end{align*}
+
+\paragraph{The distance kernels.}
+Prove $D_t k\equiv_{n+1} C^t(Qk)$ by a second induction on $t$.
+The base case is \eqref{eq:zero}. In \eqref{eq:ds} the first
+term uses the inner induction, whereas the second uses the original
+hypothesis at $n$ with a positive-degree test. Thus
+\[
+ D_{t+1}k\equiv_{n+1} C^t(Qk)+C^{t+1}(Yk)
+   \equiv_{n+1} C^t(Qk)+C^{t+1}(R(Qk))=C^{t+1}(Qk),
+\]
+by the result for $Y$ and \eqref{eq:pow}.
+
+\paragraph{Whole paths and segment labels.}
+In \eqref{eq:last} we may replace $\A$ evaluated on the test
+$t\mapsto bK_t k$ by $\B$ to precision $n+1$. Both occurrences
+of $K$ following a letter can be replaced by $W$ to this precision.
+This gives $\A\equiv_{n+1}\B$. In \eqref{eq:q} the same argument
+with $D_t(Ek)$ replaced by $C^t(Q(Ek))$ gives
+$Qk\equiv_{n+1}k_0+R(Q(Ek))$.
+
+Finally induct on $t$ for $K_t\equiv_{n+1}W_t$. At zero use the
+new equality of whole paths. In \eqref{eq:ks} the second term
+agrees, by the new $D$ and $Z$ congruences, with
+\[
+      C^{t+1}(Z(Lk))\equiv_{n+1} C^{t+1}(\B(Lk)).
+\]
+Now \eqref{eq:ws} and the inner induction give the claim.
+This proves all six congruences at $n+1$ and hence the identities.
+\end{proof}
+
+\subsection{Recovering both sets of positions}
+
+Let $\A^\star,\B^\star$ count nonempty whole paths with the marked
+trace. In a segment after the last outer reset no further move
+carries a special letter. Thus
+\[
+\begin{aligned}
+ \A^\star k&=\alpha K_0k+\A^\star(t\mapsto \beta K_t k),\\
+ \B^\star k&=\alpha W_0k+\B^\star(t\mapsto \beta W_t k).
+\end{aligned}
+\]
+Since $K_t=W_t$, induction on word length with the positive-degree
+test gives $\A^\star=\B^\star$. Adding $k_0$ restores the empty
+path on both sides. By Proposition~\ref{prop:machine}, taking
+the coefficient of a fixed trace with an indicator test for a given
+label proves both rows of Theorem~\ref{th:main}. The rank matchings
+in Section~1 now give the asserted bijections.
+
+
+\newpage
+\section{Formalization and reproducibility}
+
+The accompanying \texttt{Wilf.lean} is a standalone Lean~4.26.0
+file importing only \texttt{Std}. Run
+\begin{center}
+  \texttt{lean -DwarningAsError=true Wilf.lean}
+\end{center}
+from the directory containing the toolchain pin.
+\texttt{Wilf.distributions} proves the two equalities of counts in
+Theorem~\ref{th:main} for prescribed sets of positions and a prescribed
+third statistic. \texttt{Wilf.result} gives both inverse laws for
+each named map and all the stated preservation laws. Both depend only on
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The maps are defined by finite ranks using classical decisions for
+membership. The script in the archive also checks the separate
+source modules from a fresh directory.
+
+The formalization represents permutations by mutually inverse
+functions on $\mathrm{Fin}\,n$. Subsequence order is tested at
+strictly increasing positions. Values and position lists use
+zero-based indices. The following correspondences identify the main
+steps of the proof.
+\begin{itemize}
+\item \texttt{Wilf.good\_grow} identifies actual child membership
+with parent membership and eligibility at a split.
+\texttt{History.Geo.Real.simulate} matches the ordered physical
+moves with the state transitions. \texttt{Wilf.trail\_grow}
+identifies the letter appended at each step.
+\item \texttt{History.Data.Laws.normalize} proves the simultaneous
+comparison given the path equations. The proof of the equations is
+\texttt{History.State.laws}. The resulting unconditional equality
+for physical insertion is \texttt{History.Geo.actual\_equal}.
+\item \texttt{Wilf.level\_equal} transfers this equality to lists of
+permutations with a prescribed trace and any common label test.
+The proof sums over all permutations at each successive level,
+moving one letter at a time from the unread suffix to the recorded
+prefix. Theorems \texttt{Wilf.perms\_complete} and
+\texttt{Wilf.perms\_distinct} verify the enumeration.
+\item \texttt{Wilf.full} and \texttt{Wilf.extension} implement the
+two rank matchings. The first uses the positive active count, which
+differs by one from the count including gap zero. The second uses
+the extra avoidance condition and the component count on that
+subclass. The equivalence of trace equality and equality of both
+position lists is \texttt{Wilf.trail\_iff}.
+\end{itemize}
+
+The independent Python implementation \texttt{rank\_match.py} uses
+direct pattern tests and tries every positive gap for the active
+count. Running \texttt{python rank\_match.py --check 9} checks both
+directions through length nine. At length nine each full class has
+$91{,}245$ members and each restricted class has $41{,}586$.
+The full and extension keys give $10{,}508$ and $5{,}886$ nonempty
+fibres respectively. These are finite checks of the Python code.
+Its equivalence to the Lean implementation has not been formalized.
+
+\paragraph{Research and writing.}
+Clary Claremuch is the public byline of this research report.
+OpenAI Codex research agents in Math Lab~01 developed the
+constructions and proofs, wrote the Lean and Python code and the
+manuscript, surveyed related work, and carried out internal checks.
+This preprint has not undergone external peer review.
+
+\paragraph{License.}
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons
+Attribution 4.0 International (CC BY 4.0).}
+
+\newpage
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Bloom}
+J. Bloom, A refinement of Wilf-equivalence for patterns of length 4.
+\url{https://arxiv.org/abs/1305.6616}.
+
+\bibitem{BP}
+A. Burstein and J. Pantone,
+Two examples of unbalanced Wilf-equivalence,
+\emph{Journal of Combinatorics} \textbf{6} (2015), 55--67.
+\url{https://arxiv.org/abs/1402.3842}.
+
+\bibitem{Slides}
+A. Burstein,
+Unbalanced Wilf-equivalences,
+lecture slides, Permutation Patterns 2014.
+\url{https://www.academia.edu/111059308/Unbalanced_Wilf_equivalences}.
+
+\bibitem{OEIS}
+The On-Line Encyclopedia of Integer Sequences,
+entry A022558, including the conjecture of A. Burstein (2019).
+\url{https://oeis.org/A022558}.
+
+\bibitem{OMA}
+Open Math Agents contributors,
+Lean submission for OEIS A022558, assembled by \texttt{survexman},
+pull request \#310460, opened 17 December 2026 (UTC).
+Reviewed source at commit \texttt{a724ae72bb44}.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/310460}.
+
+\bibitem{Stankova}
+Z. E. Stankova, Forbidden subsequences,
+\emph{Discrete Mathematics} \textbf{132} (1994), 291--316.
+\url{https://doi.org/10.1016/0012-365X(94)90242-9}.
+
+\bibitem{ZZY}
+R. D. P. Zhou, Y. Zang and S. H. F. Yan,
+Further refinements of Wilf-equivalence for patterns of length 4,
+\emph{Journal of Combinatorial Theory, Series A} \textbf{204} (2024), 105863.
+\url{https://doi.org/10.1016/j.jcta.2024.105863}.
+
+\end{thebibliography}
+\end{document}
